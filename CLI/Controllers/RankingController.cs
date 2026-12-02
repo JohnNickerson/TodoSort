@@ -51,8 +51,9 @@ public class RankingController
         _svc.Save();
     }
 
-    public void Bump(BumpOptions bumpOpts)
+    public bool Bump(BumpOptions bumpOpts)
     {
+        bool success = false;
         _svc.ShowHeadOnly = !bumpOpts.ShowAllItems;
         _svc.SearchSpecification = bumpOpts.SearchSpecification;
         var bumpItems = new List<ActionItem>();
@@ -111,11 +112,13 @@ public class RankingController
                 : null;
 
             _svc.SetParent(target, newParent);
+            success = true;
         }
 
         // After
         _view.PrintTree(bumpItems, new List<ActionItem>(), _svc, bumpOpts.NSFW, bumpOpts.Verbose);
         _svc.Save();
+        return success;
     }
 
     public void Rank(MultiSearchSubOptions rankOptions)
