@@ -274,3 +274,5 @@ TodoSort is a task list and reading list app with an emphasis on priority. It st
 	- Bug fixes for search and bump commands.
 - 2026-11-05: Build 1.14.2.3
 	- Allow depth 1 items to bump to depth 0.
+- 2026-12-02: Build 1.14.3.0
+	- Add bump-list command for bulk operations.
