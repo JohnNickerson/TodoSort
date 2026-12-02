@@ -1,7 +1,6 @@
 ﻿using AssimilationSoftware.Maroon.Model;
 using AssimilationSoftware.TodoSort.Core.Search;
 using CommandLine;
-// ReSharper disable UnusedAutoPropertyAccessor.Global
 
 namespace AssimilationSoftware.TodoSort.CLI.Options
 {
