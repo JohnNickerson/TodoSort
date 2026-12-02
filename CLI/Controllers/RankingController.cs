@@ -5,6 +5,7 @@ using AssimilationSoftware.TodoSort.CLI.Options;
 using AssimilationSoftware.TodoSort.Core;
 using AssimilationSoftware.TodoSort.Core.Search;
 using Spectre.Console;
+using AssimilationSoftware.Maroon.Mappers.Csv;
 
 namespace AssimilationSoftware.TodoSort.CLI.Controllers;
 
@@ -51,7 +52,7 @@ public class RankingController
         _svc.Save();
     }
 
-    public void Bump(BumpOptions bumpOpts)
+    public bool Bump(BumpOptions bumpOpts)
     {
         _svc.ShowHeadOnly = !bumpOpts.ShowAllItems;
         _svc.SearchSpecification = bumpOpts.SearchSpecification;
@@ -116,6 +117,39 @@ public class RankingController
         // After
         _view.PrintTree(bumpItems, new List<ActionItem>(), _svc, bumpOpts.NSFW, bumpOpts.Verbose);
         _svc.Save();
+        return bumpItems.Count > 0;
+    }
+
+    public void BumpList(string filename, string? outFilename)
+    {
+        var inputLines = File.ReadAllLines(filename);
+        // Use output file or _view?
+        var writeToConsole = string.IsNullOrEmpty(outFilename);
+        if (!writeToConsole)
+        {
+            File.CreateText(outFilename).Close();
+        }
+        foreach (string line in inputLines)
+        {
+            var parts = line.Tokenise();
+            var bumpOptions = new BumpOptions
+            {
+                SearchTerm = parts[0],
+                TagValue = (parts.Count <= 1 || string.IsNullOrEmpty(parts[1])) ? string.Empty : parts[1]
+            };
+            var success = Bump(bumpOptions);
+            if (!success)
+            {
+                if (writeToConsole)
+                {
+                    _view.WriteLine(line);
+                }
+                else
+                {
+                    File.AppendAllLines(outFilename, [line]);
+                }
+            }
+        }
     }
 
     public void Rank(MultiSearchSubOptions rankOptions)

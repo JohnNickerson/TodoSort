@@ -37,6 +37,7 @@ namespace AssimilationSoftware.TodoSort.CLI
                     .WithParsed<AdvancedSearchOptions>(opts => new SearchController(vm, consoleView).AdvancedSearch(opts))
                     .WithParsed<BalanceOptions>(opts => new RankingController(vm, consoleView).Balance(opts))
                     .WithParsed<BumpOptions>(opts => new RankingController(vm, consoleView).Bump(opts))
+                    .WithParsed<BumpListOptions>(opts => new RankingController(vm, consoleView).BumpList(opts.FileName, opts.OutFileName))
                     .WithParsed<CheckChainOptions>(opts => new IntegrityController(vm, consoleView).CheckChain(opts))
                     .WithParsed<CommitOptions>(opts => new IntegrityController(vm, consoleView).Commit(opts))
                     .WithParsed<DedupeOptions>(opts => new IntegrityController(vm, consoleView).Dedupe(opts))

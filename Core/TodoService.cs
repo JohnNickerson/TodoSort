@@ -470,7 +470,7 @@ namespace AssimilationSoftware.TodoSort.Core
             }
         }
 
-        public void SetParent(ActionItem child, ActionItem parent)
+        public void SetParent(ActionItem child, ActionItem? parent)
         {
             child.ParentId = parent?.ID;
             // Increment the "upvotes" counter.
