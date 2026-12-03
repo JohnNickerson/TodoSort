@@ -135,11 +135,15 @@ public class RankingController
             var bumpOptions = new BumpOptions
             {
                 SearchTerm = parts[0],
-                TagValue = (parts.Count <= 1 || string.IsNullOrEmpty(parts[1])) ? string.Empty : parts[1]
+                TagValue = (parts.Count <= 1 || string.IsNullOrEmpty(parts[1])) ? string.Empty : parts[1],
+                ShowAllItems = true
             };
+            _view.WriteLine($"Bumping: {bumpOptions.SearchTerm} [{bumpOptions.TagValue}]");
             var success = Bump(bumpOptions);
             if (!success)
             {
+                _view.WriteLine();
+                _view.WriteLine();
                 if (writeToConsole)
                 {
                     _view.WriteLine(line);
